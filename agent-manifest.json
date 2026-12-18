@@ -1,0 +1,78 @@
+{
+  "brand": "AgentWeb Core Assistant",
+  "networks": [
+    {
+      "name": "agentweb_core",
+      "front_man": "agentweb_assistant",
+      "hocon": "./agentweb_core.network.json",
+      "description": "Ask me to load an agent manifest, check it against the page's rules and explain each problem.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which rules does the checker apply?",
+        "Load the example manifest into the box.",
+        "Check the manifest in the box and explain each problem.",
+        "Publish my manifest to a registry."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agentweb_core",
+    "front_man": "agentweb_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0369a1"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agentweb_core",
+        "front_man": "agentweb_assistant",
+        "aliases": [
+          "agentweb_core",
+          "agentweb_assistant"
+        ],
+        "url": "agentweb_core"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "set_spec",
+      "run_check",
+      "clear_spec"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agentweb_core",
+      "front_man": "agentweb_assistant",
+      "aliases": [
+        "agentweb_core",
+        "agentweb_assistant"
+      ],
+      "url": "agentweb_core"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

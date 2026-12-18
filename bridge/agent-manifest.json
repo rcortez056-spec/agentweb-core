@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "agentweb_core"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

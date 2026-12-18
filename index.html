@@ -4,31 +4,54 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AgentWeb Core</title>
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; padding: 40px; margin: 0; }
-        .container { max-width: 800px; margin: 0 auto; background: #1e293b; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
-        h1 { color: #38bdf8; margin-top: 0; }
-        .status { display: inline-block; padding: 6px 12px; background: #065f46; color: #34d399; border-radius: 20px; font-size: 14px; font-weight: 600; margin-bottom: 20px; }
-        pre { background: #0f172a; padding: 15px; border-radius: 8px; overflow-x: auto; color: #cbd5e1; border: 1px solid #334155; }
-    </style>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
 </head>
 <body>
     <div class="container">
         <h1>AgentWeb Core</h1>
         <div class="status">● Loaded</div>
-        <p>A static browser page that displays a sample agent-network spec.</p>
-        <h3>Sample Agent Specification (.json)</h3>
-        <pre id="spec-view">Loading agent network specification...</pre>
+        <p>A browser-only checker for agent-network manifests. Paste an <code>agent-manifest.json</code>, and it lists structural problems against a few rules. It is not the official conformance check.</p>
+
+        <h2>Check a manifest</h2>
+        <label for="spec-input">Manifest JSON</label>
+        <textarea id="spec-input" maxlength="20000" spellcheck="false" placeholder='{"networks": [ ... ]}'></textarea>
+        <p id="spec-count"></p>
+        <p id="spec-error" role="alert"></p>
+        <div class="spec-actions">
+            <button id="check-button" type="button">Check manifest</button>
+            <button id="example-button" type="button" class="secondary">Load example</button>
+            <button id="clear-button" type="button" class="secondary">Clear</button>
+        </div>
+        <p id="check-summary" role="status">No check run yet.</p>
+        <ul id="check-result"></ul>
+
+        <h3>Rules it applies</h3>
+        <ol class="rules">
+            <li>The text is valid JSON and the top level is an object.</li>
+            <li>networks is a non-empty list.</li>
+            <li>Each network has a name, a front_man, a hocon file ending in .network.json, and a description.</li>
+            <li>Each network name uses only letters, digits, _ and -.</li>
+            <li>Network names are unique.</li>
+            <li>llm_router.base_url, when present, is an https URL.</li>
+            <li>allowed_peers, when present, is a list of origins with no path.</li>
+        </ol>
+
+        <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+            <h2 id="assistant-heading">Ask AgentWeb Core</h2>
+            <p>The assistant can load a manifest into the box above, run the check and explain each problem. It cannot publish or change anything outside this page.</p>
+            <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Nothing on this page can be undone, so nothing asks you to confirm.</p>
+            <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+            <div id="agent-app">
+                <div data-ns-slot="header"></div>
+                <div class="assistant-panels">
+                    <div data-ns-slot="chat"></div>
+                    <div data-ns-slot="agents"></div>
+                </div>
+                <div data-ns-slot="settings"></div>
+            </div>
+        </section>
     </div>
-    <script>
-        // Sample agent spec, defined in this page
-        const agentSpec = {
-            "runtime": "agentweb-core",
-            "version": "1.0.0",
-            "environment": "browser-native",
-            "status": "operational"
-        };
-        document.getElementById('spec-view').textContent = JSON.stringify(agentSpec, null, 2);
-    </script>
 </body>
 </html>

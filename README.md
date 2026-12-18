@@ -43,7 +43,7 @@ Serve the folder over HTTP (modules and `fetch` do not work from `file://`). Wit
 node skills/agentify-website/scripts/serve_site.mjs /path/to/agentweb-core --port 8080
 ```
 
-Open http://127.0.0.1:8080/, open **AI model settings**, add your key and chat. When you finish trying a key, press **Delete setup** under **Advanced settings (optional)** and close the tab: on `localhost` the runtime also keeps saved setups in a cookie, and the tab keeps using the key until it is closed.
+Open `http://127.0.0.1:8080/` in your browser (it only loads while the server above is running), open **AI model settings**, add your key and chat. When you finish trying a key, press **Delete setup** under **Advanced settings (optional)** and close the tab: on `localhost` the runtime also keeps saved setups in a cookie, and the tab keeps using the key until it is closed.
 
 ## Test
 
